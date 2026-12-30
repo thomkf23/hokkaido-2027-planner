@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年3月北海道不自駕規劃器｜頂級海鮮・全天候購物・路線與 Check Point 選單</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #0f172a;
+      background: linear-gradient(180deg, #eff6ff 0%, #fdf2f8 34%, #fff7ed 68%, #ecfeff 100%);
+      min-height: 100%;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Vibrant Hero Banner */
+    .hero {
+      background: linear-gradient(130deg, #0f172a 0%, #1d4ed8 28%, #0891b2 55%, #db2777 82%, #ea580c 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 16px 36px rgba(29, 78, 216, 0.24);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hero-chip {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 14px;
+      max-width: 860px;
+    }
+    .hero-strip {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+    .hero-stat {
+      background: rgba(15, 23, 42, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 13px;
+      padding: 10px 14px;
+    }
+    .hero-stat .k {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+      display: block;
+    }
+    .hero-stat .v {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      margin: 20px 0 18px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+      background: #ffffff;
+      color: #334155;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .tab-btn:hover {
+      transform: translateY(-1px);
+      color: #0f172a;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+    }
+    .tab-btn[data-tab="routes"].active {
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+    }
+    .tab-btn[data-tab="checkpoints"].active {
+      background: linear-gradient(135deg, #db2777, #ea580c);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(219, 39, 119, 0.3);
+    }
+    .tab-btn[data-tab="budget"].active {
+      background: linear-gradient(135deg, #059669, #0891b2);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.3);
+    }
+    .tab-btn[data-tab="checklist"].active {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.3);
+    }
+    .tab-count {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.1);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Highlight Pillars Banner */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pillar-card {
+      border-radius: 15px;
+      padding: 14px 16px;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+    .pillar-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 12.5px;
+      opacity: 0.94;
+    }
+
+    /* Cards & Headers */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* Filter Pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover { border-color: #2563eb; color: #1d4ed8; }
+    .pill.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Area Color Themes */
+    .area-sapporo  { --accent: #2563eb; --soft: #eff6ff; --border-c: #bfdbfe; --ink: #1e40af; }
+    .area-otaru    { --accent: #db2777; --soft: #fdf2f8; --border-c: #fbcfe8; --ink: #9d174d; }
+    .area-asahikawa{ --accent: #0891b2; --soft: #ecfeff; --border-c: #a5f3fc; --ink: #155e75; }
+    .area-jozankei { --accent: #059669; --soft: #ecfdf5; --border-c: #a7f3d0; --ink: #065f46; }
+    .area-nobori   { --accent: #ea580c; --soft: #fff7ed; --border-c: #fed7aa; --ink: #9a3412; }
+    .area-hakodate { --accent: #7c3aed; --soft: #f5f3ff; --border-c: #ddd6fe; --ink: #5b21b6; }
+    .area-airport  { --accent: #d97706; --soft: #fffbeb; --border-c: #fde68a; --ink: #92400e; }
+
+    /* Route Selector Cards */
+    .route-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .route-card {
+      text-align: left;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .route-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: var(--rc, #2563eb);
+    }
+    .route-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+    }
+    .route-card.selected {
+      border-color: var(--rc, #2563eb);
+      background: var(--rc-soft, #eff6ff);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    .route-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--rc, #2563eb);
+      margin-bottom: 8px;
+    }
+    .route-card h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .route-card .meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .route-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .score-bar-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .score-chip {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.06);
+      color: #334155;
+    }
+
+    /* Route Detail */
+    .route-detail-banner {
+      border-radius: 16px;
+      padding: 20px 22px;
+      color: #ffffff;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .route-detail-banner h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .route-detail-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      opacity: 0.94;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .route-pills span {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .day-card {
+      background: #ffffff;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-c, #e2e8f0);
+      border-left: 6px solid var(--accent, #2563eb);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .day-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .day-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink, #1e40af);
+      background: var(--soft, #eff6ff);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-c, #bfdbfe);
+    }
+    .day-alert {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .alert-hot  { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .alert-good { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .alert-info { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .alert-warn { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .alert-pink { background: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }
+
+    .day-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .day-desc {
+      margin: 0;
+      font-size: 13px;
+      color: #334155;
+    }
+    .day-cp-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .cp-mini {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--soft, #f1f5f9);
+      color: var(--ink, #334155);
+    }
+    .day-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .day-foot strong { color: #0f172a; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Checkpoints Studio */
+    .cp-toolbar {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      min-width: 62px;
+    }
+    .cp-layout {
+      display: grid;
+      grid-template-columns: 1fr 335px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .cp-layout { grid-template-columns: 1fr; }
+    }
+    .cp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 13px;
+    }
+    .cp-card {
+      background: #ffffff;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-c, #e2e8f0);
+      border-top: 5px solid var(--accent, #2563eb);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .cp-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+    .cp-card.pinned {
+      background: var(--soft, #eff6ff);
+      border-color: var(--accent, #2563eb);
+    }
+    .cp-card.is-optional {
+      border-style: dashed;
+    }
+    .cp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-area {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .badge-cat {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--border-c);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .badge-season {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .badge-opt {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .cp-name {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .cp-desc {
+      margin: 0;
+      font-size: 12.8px;
+      color: #334155;
+    }
+    .cp-facts {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #475569;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cp-facts strong { color: #0f172a; }
+    .pin-btn {
+      margin-top: auto;
+      appearance: none;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--accent);
+      background: #ffffff;
+      color: var(--ink);
+      transition: all 0.12s ease;
+    }
+    .pin-btn:hover, .pin-btn.pinned {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Shortlist Sidebar */
+    .shortlist-box {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid #f472b6;
+      padding: 16px;
+      position: sticky;
+      top: 16px;
+      box-shadow: 0 10px 26px rgba(219, 39, 119, 0.12);
+    }
+    .shortlist-head {
+      background: linear-gradient(135deg, #db2777, #ea580c);
+      color: #ffffff;
+      margin: -16px -16px 14px;
+      padding: 14px 16px;
+      border-radius: 14px 14px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .shortlist-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .shortlist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 430px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .shortlist-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--soft, #f8fafc);
+      border-left: 4px solid var(--accent, #2563eb);
+      font-size: 12.5px;
+    }
+    .shortlist-row button {
+      border: none;
+      background: transparent;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .shortlist-row button:hover { background: #fee2e2; }
+    .action-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #db2777, #7c3aed);
+      color: #ffffff;
+    }
+    .btn-ghost {
+      background: #f1f5f9;
+      color: #334155;
+      margin-top: 8px;
+    }
+    .btn-ghost:hover { background: #e2e8f0; }
+
+    /* Budget Simulator */
+    .controls-grid {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .ctrl-item label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .ctrl-item select, .ctrl-item input[type="range"] { width: 100%; }
+    .ctrl-item select {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ctrl-val {
+      float: right;
+      color: #db2777;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      border-top: 6px solid var(--kc, #2563eb);
+      padding: 15px 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+    .kpi-card.best {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 65%);
+      border-color: #10b981;
+    }
+    .kpi-total {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 2px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Stacked Chart */
+    .chart-box {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .bar-row { margin-bottom: 13px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 22px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Checklist */
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      border-left: 6px solid var(--chk-c, #2563eb);
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: box-shadow 0.12s ease;
+    }
+    .chk-item:hover { box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); }
+    .chk-item.done { opacity: 0.6; background: #f8fafc; }
+    .chk-item input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: #db2777;
+      flex-shrink: 0;
+    }
+    .chk-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .chk-item.done .chk-title { text-decoration: line-through; color: #64748b; }
+    .chk-meta {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #9d174d;
+      margin-left: 8px;
+    }
+    .chk-desc {
+      margin: 4px 0 0;
+      font-size: 12.8px;
+      color: #475569;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Vibrant Hero -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="hero-chip">2027年3月中旬・冬末雪景季</span>
+        <span class="hero-chip">全程大眾交通・完全不自駕</span>
+        <span class="hero-chip">頂級海鮮 × 全天候購物 主軸</span>
+        <span class="hero-chip">雪見溫泉・零門檻玩雪</span>
+      </div>
+      <h1>北海道 2027年3月 不自駕路線與 Check Point 規劃器</h1>
+      <p>專為「狂食頂級海鮮、輕鬆全天候購物血拼、順遊雪見溫泉與零門檻玩雪」設計：整合 5 條非自駕路線、44 個精選 Check Points（含可選 2 小時順遊點）、最新免稅與鐵路新規及互動預算試算。</p>
+      <div class="hero-strip">
+        <div class="hero-stat">
+          <span class="k">札幌零踩雪購物動脈</span>
+          <span class="v">2km 暖氣地下街直連百貨、狸小路、薄野</span>
+        </div>
+        <div class="hero-stat">
+          <span class="k">日本免稅新制（2026/11起）</span>
+          <span class="v">先稅後退・大通 moyuk 設統一退稅點</span>
+        </div>
+        <div class="hero-stat">
+          <span class="k">JR 北海道特急新規</span>
+          <span class="v">全面改為全車指定席（無自由席）</span>
+        </div>
+        <div class="hero-stat">
+          <span class="k">3月中旬必追尾聲</span>
+          <span class="v">北3條燈飾至3/14・企鵝散步僅11:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="nav-wrap" role="tablist" aria-label="主要功能">
+      <button type="button" class="tab-btn active" data-tab="routes">5大旅程路線方案</button>
+      <button type="button" class="tab-btn" data-tab="checkpoints">Check Point 景點選單 <span class="tab-count" id="nav-pin-count">0 已選</span></button>
+      <button type="button" class="tab-btn" data-tab="budget">預算試算與購物配額</button>
+      <button type="button" class="tab-btn" data-tab="checklist">行前籌備與退稅清單</button>
+    </nav>
+
+    <!-- TAB 1: 5 Routes -->
+    <section id="panel-routes" class="panel active">
+      <div class="pillars-grid">
+        <div class="pillar-card" style="background: linear-gradient(135deg, #ea580c, #db2777);">
+          <h3>頂級海鮮主軸（9 大必食點）</h3>
+          <p>場外市場、二條市場、小樽三角市場＆壽司屋通、薄野三大活蟹專門店、根室花丸／TORITON 壽司、爐端燒喜知次、函館朝市村上海膽。</p>
+        </div>
+        <div class="pillar-card" style="background: linear-gradient(135deg, #2563eb, #7c3aed);">
+          <h3>全天候購物主軸（8 大掃貨點）</h3>
+          <p>札幌站大丸＋Stellar Place、2公里地下街、大通 PARCO／三越、狸小路＋moyuk＋24小時 Donki、COCONO SUSUKINO、Sapporo Factory、北廣島三井 Outlet 及新千歲機場。</p>
+        </div>
+        <div class="pillar-card" style="background: linear-gradient(135deg, #0891b2, #059669);">
+          <h3>雪景溫泉＋彈性選配</h3>
+          <p>瀧野免費雪胎／札幌國際深雪＋定山溪、登別、洞爺湖或層雲峽雪見名湯；動漫模型／復古電玩降級為市區 2 小時自由選配順遊。</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">選擇路線查看每日動線與推薦 Check Points</h2>
+          <p class="section-sub">5 條路線涵蓋 6日5夜 與 8日7夜，可按想投放幾多時間在「海鮮、購物、溫泉、玩雪」之間權衡。</p>
+        </div>
+        <div class="pill-group" id="route-len-filter">
+          <button type="button" class="pill active" data-rlen="all">全部路線 (5)</button>
+          <button type="button" class="pill" data-rlen="6">6日5夜 (3)</button>
+          <button type="button" class="pill" data-rlen="8">8日7夜 (2)</button>
+        </div>
+      </div>
+
+      <div id="route-selector" class="route-selector-grid"></div>
+      <div id="route-detail"></div>
+
+      <!-- Route Matrix -->
+      <div class="card" style="margin-top: 20px;">
+        <div style="padding: 14px 16px; border-bottom: 1px solid #e2e8f0; background: linear-gradient(90deg, #eff6ff, #fdf2f8, #fff7ed);">
+          <h3 style="margin:0; font-size:15px; font-weight:800;">5大路線定位對比（海鮮 × 購物 × 雪景溫泉）</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>路線</th>
+                <th>日數／住宿分配</th>
+                <th>海鮮／購物強度</th>
+                <th>核心賣點</th>
+                <th>建議交通票券</th>
+              </tr>
+            </thead>
+            <tbody id="route-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Checkpoints Library -->
+    <section id="panel-checkpoints" class="panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">北海道 Check Point 景點、海鮮與購物選單（44 個精選）</h2>
+          <p class="section-sub">大幅強化「頂級海鮮」與「全天候購物」，動漫模型與博物館標註為「選配順遊」。點擊加入右側清單可一鍵複製文字。</p>
+        </div>
+      </div>
+
+      <div class="cp-toolbar">
+        <div class="filter-row">
+          <span class="filter-label">地區篩選</span>
+          <div class="pill-group" id="cp-area-filters"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">主題類別</span>
+          <div class="pill-group" id="cp-cat-filters"></div>
+        </div>
+      </div>
+
+      <div class="cp-layout">
+        <div>
+          <div style="font-size:12.5px; color:#475569; margin-bottom:10px; font-weight:700;" id="cp-result-count"></div>
+          <div id="cp-grid" class="cp-grid"></div>
+        </div>
+        <aside class="shortlist-box">
+          <div class="shortlist-head">
+            <h3>我的 Check Point 清單</h3>
+            <span id="shortlist-badge" style="font-size:12px; font-weight:700; background:rgba(255,255,255,0.24); padding:2px 10px; border-radius:999px;">0 項</span>
+          </div>
+          <div id="shortlist-items" class="shortlist-items"></div>
+          <div style="font-size:12px; color:#475569; margin-bottom:10px; display:flex; justify-content:space-between; font-weight:700;">
+            <span>已選餐飲／門票參考（2人）</span>
+            <span id="shortlist-cost" style="color:#db2777;">¥0</span>
+          </div>
+          <button type="button" id="copy-shortlist" class="action-btn btn-primary">複製清單文字（貼去筆記或分享）</button>
+          <button type="button" id="clear-shortlist" class="action-btn btn-ghost">清空已選項目</button>
+          <div id="copy-status" style="font-size:12px; color:#059669; font-weight:700; margin-top:6px; text-align:center; min-height:18px;"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: Budget Simulator -->
+    <section id="panel-budget" class="panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">北海道 5 條路線預算試算（2位成人）</h2>
+          <p class="section-sub">已將海鮮大餐預算及預設購物配額納入模型，可自由拖動購物與匯率滑桿對比各路線總開支。</p>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="ctrl-item">
+          <label for="b-flight">機票預算方案（2位成人來回）</label>
+          <select id="b-flight">
+            <option value="budget">平價直航現金票（含行李／餐飲緩衝）</option>
+            <option value="full">全服務直航早鳥現金票</option>
+            <option value="miles_y">里數兌換・經濟艙（52,000里＋稅）</option>
+            <option value="miles_j">里數兌換・商務艙（132,000里＋稅）</option>
+          </select>
+        </div>
+        <div class="ctrl-item">
+          <label for="b-hotel">市區酒店＋溫泉旅館等級</label>
+          <select id="b-hotel">
+            <option value="std">舒適商旅 + 中價一泊二食溫泉</option>
+            <option value="mid">精選設計酒店 + 私湯／景觀名宿</option>
+            <option value="lux">高階景觀房 + 頂級露天風呂名宿</option>
+          </select>
+        </div>
+        <div class="ctrl-item">
+          <label for="b-fx">日元匯率 (1 JPY) <span class="ctrl-val" id="b-fx-val">HK$0.0485</span></label>
+          <input id="b-fx" type="range" min="0.045" max="0.055" step="0.0005" value="0.0485" />
+        </div>
+        <div class="ctrl-item">
+          <label for="b-shop">購物與手信預算（2人 HKD） <span class="ctrl-val" id="b-shop-val">HK$5,000</span></label>
+          <input id="b-shop" type="range" min="0" max="25000" step="1000" value="5000" />
+        </div>
+      </div>
+
+      <div id="kpi-grid" class="kpi-grid"></div>
+
+      <div class="chart-box">
+        <h3 style="margin:0 0 10px; font-size:15px; font-weight:800;">各路線開支結構圖（2位成人總計 HKD）</h3>
+        <div id="chart-legend" class="legend"></div>
+        <div id="stacked-bars"></div>
+      </div>
+
+      <div class="card">
+        <div style="padding: 14px 16px; border-bottom: 1px solid #e2e8f0; background: linear-gradient(90deg, #ecfdf5, #ecfeff, #fdf2f8);">
+          <h3 style="margin:0; font-size:15px; font-weight:800;">分項費用明細表（HKD · 2位成人）</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th class="num">路線 A（6日）</th>
+                <th class="num">路線 B（6日）</th>
+                <th class="num">路線 C（8日）</th>
+                <th class="num">路線 D（8日）</th>
+                <th class="num">路線 E（6日）</th>
+              </tr>
+            </thead>
+            <tbody id="budget-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Checklist -->
+    <section id="panel-checklist" class="panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">北海道 3月非自駕行前籌備與退稅 Checklist</h2>
+          <p class="section-sub">勾選進度自動儲存在瀏覽器本機，涵蓋 2026/11 免稅退稅新制、活蟹訂位、JR 指定席與防滑裝備。</p>
+        </div>
+        <div class="pill-group" id="chk-filters">
+          <button type="button" class="pill active" data-cf="all">全部項目</button>
+          <button type="button" class="pill" data-cf="booking">訂票・訂位</button>
+          <button type="button" class="pill" data-cf="shopping">購物・退稅</button>
+          <button type="button" class="pill" data-cf="transit">JR・雪況裝備</button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:13px; font-weight:700; color:#475569;">
+        <span id="chk-progress">0 / 0 已完成</span>
+        <button type="button" id="chk-reset" class="pill" style="padding:4px 12px; font-size:12px;">重設全部勾選</button>
+      </div>
+      <div id="chk-list"></div>
+    </section>
+
+    <footer class="footer">
+      <span>2027年3月北海道不自駕自由行規劃器（公開靜態版・無任何個人資訊）</span>
+      <span>票價、免稅新制與匯率為 2026年12月底整理估算；出發前請複查各設施最新公告。</span>
+    </footer>
+  </div>
+
+  <script>
+    const AREAS = {
+      sapporo:   { label: '札幌市區',     cls: 'area-sapporo',   color: '#2563eb' },
+      otaru:     { label: '小樽・余市',   cls: 'area-otaru',     color: '#db2777' },
+      asahikawa: { label: '旭川・美瑛',   cls: 'area-asahikawa', color: '#0891b2' },
+      jozankei:  { label: '定山溪・瀧野', cls: 'area-jozankei',  color: '#059669' },
+      nobori:    { label: '登別・洞爺湖', cls: 'area-nobori',    color: '#ea580c' },
+      hakodate:  { label: '函館',         cls: 'area-hakodate',  color: '#7c3aed' },
+      airport:   { label: '新千歲機場',   cls: 'area-airport',   color: '#d97706' },
+    };
+
+    const CATEGORIES = [
+      '頂級海鮮美食',
+      '全天候購物血拼',
+      '玩雪與冬景',
+      '雪見溫泉',
+      '地道鹹食與咖啡酒造',
+      '夜景與燈飾',
+      '選配順遊（動漫／文化）',
+    ];
+
+    const CHECKPOINTS = [
+      // ====== 頂級海鮮美食 (9) ======
+      { id: 'sf-jogai', area: 'sapporo', cat: '頂級海鮮美食', name: '札幌場外市場（北之漁場／定食めし屋）', season: '鮮度最高・早市推薦', access: 'JR桑園站步行10分／地鐵二十四軒站步行7分', time: '1.5–2小時', costJpy: 4800, desc: '批發市場直連，比遊客區更地道：現蒸毛蟹／帝王蟹腳、爆盛海膽鮭魚籽丼與炭烤真花魚，還可現場託運或買乾貨手信。' },
+      { id: 'sf-nijo', area: 'sapporo', cat: '頂級海鮮美食', name: '二條市場（大磯／どんぶり茶屋）', season: '步行即達購物區', access: '地鐵大通站或狸小路1丁目步行3分', time: '1–1.5小時', costJpy: 3800, desc: '最就腳市中心魚市場，吃海膽牡丹蝦三色丼與現烤大扇貝，食完即直入狸小路 1 丁目開始血拼。' },
+      { id: 'sf-crab', area: 'sapporo', cat: '頂級海鮮美食', name: '薄野三大活蟹專門店（氷雪の門／かに本家／かに將軍）', season: '必提前訂位', access: '地鐵薄野站步行3–5分', time: '2小時', costJpy: 12000, desc: '北海道必食重頭戲！一次歎齊帝王蟹、毛蟹、松葉蟹刺身、炭烤與蟹鍋全席料理，專人處理吃得優雅過癮。' },
+      { id: 'sf-sushi', area: 'sapporo', cat: '頂級海鮮美食', name: '札幌頂級迴轉壽司（根室花丸／TORITON 圓山店）', season: '3月旬鮮・抽券攻略', access: 'JR Tower 6F / 立食花丸地下街 / 圓山公園', time: '1.5小時', costJpy: 3600, desc: '必吃二層厚切帆立貝、冬季限定真鱈白子、大牡丹蝦與花咲蟹汁。想免排長龍可選地下街「立食花丸」或一開門先抽券逛街。' },
+      { id: 'sf-robata', area: 'sapporo', cat: '頂級海鮮美食', name: '薄野海鮮居酒屋＆爐端燒（海味 はちきょう／開陽亭）', season: '晚市人氣・須預約', access: '地鐵薄野站步行3分', time: '2小時', costJpy: 5500, desc: '招牌喊口號「溢出鮭魚籽丼」、炭烤北海道夢幻高級魚「喜知次（キンキ）」、厚岸肥美生蠔與活魷魚刺身。' },
+      { id: 'sf-sankaku', area: 'otaru', cat: '頂級海鮮美食', name: '小樽三角市場（瀧波食堂／武田鮮魚店）', season: '車站旁1分鐘直達', access: 'JR小樽站出站左轉即達', time: '1–1.5小時', costJpy: 4200, desc: '室內斜坡市場免吹寒風，現選時令海膽、甜蝦、蟹肉拼出豪華海鮮丼，或即揀活蟹清蒸現食。' },
+      { id: 'sf-otaru-sushi', area: 'otaru', cat: '頂級海鮮美食', name: '小樽壽司屋通（政壽司本店／伊勢鮨）', season: '港町匠人江戶前', access: 'JR小樽站步行10分（運河旁）', time: '1.5小時', costJpy: 6500, desc: '北海道壽司發源名街，師傅現握積丹海膽、八角魚、牡丹蝦與北寄貝，品質比普通市場丼更上一層樓。' },
+      { id: 'sf-hakodate', area: 'hakodate', cat: '頂級海鮮美食', name: '函館朝市（現釣活墨魚）＋村上海膽（うにむらかみ）', season: '無明礬鮮甜海膽', access: 'JR函館站步行2–4分', time: '1.5–2小時', costJpy: 5200, desc: '即釣即切透明脆口活墨魚刺身，再直落「うにむらかみ」食零明礬苦味嘅極品北海道生海膽丼。' },
+      { id: 'sf-cts-sushi', area: 'airport', cat: '頂級海鮮美食', name: '新千歲機場海鮮衝刺（函館函太郎壽司／佐藤水產）', season: '回程最後一戰', access: '新千歲國內線 2F–3F', time: '1.5小時', costJpy: 3500, desc: '上機前在 3F 食函館名店「函太郎」迴轉壽司，再去 2F 佐藤水產掃鹽漬鮭魚籽、手握鮭魚飯糰及道產乾貝海產手信。' },
+
+      // ====== 全天候購物血拼 (8) ======
+      { id: 'sh-jr', area: 'sapporo', cat: '全天候購物血拼', name: '札幌站百貨圈（大丸百貨 Daimaru＋Stellar Place＋APIA）', season: 'JR直結免稅大站', access: 'JR札幌站直結', time: '3–4小時', costJpy: 0, desc: '大丸百貨 1F 日系專櫃美妝（SK-II/資生堂/CPB）與國際精品、B1F 百間北海道手信美食街；Stellar Place 匯聚 Beams、United Arrows、無印良品與日牌服飾。' },
+      { id: 'sh-odori', area: 'sapporo', cat: '全天候購物血拼', name: '大通 2公里地下購物動脈（ChiKaHo・Aurora/Pole Town・三越・PARCO）', season: '全暖氣零踩雪', access: '札幌站地下直走至大通／薄野', time: '2.5–3小時', costJpy: 0, desc: '避開 3 月黑冰濕滑嘅終極室內動線！直連札幌三越、丸井今井百貨、札幌 PARCO（潮流服飾＋大型 MUJI＋戶外運動層）及藥妝雜貨。' },
+      { id: 'sh-tanuki', area: 'sapporo', cat: '全天候購物血拼', name: '狸小路 1–7 丁目有蓋拱廊（MEGA Donki 24H・藥妝激戰區・百年狸屋）', season: '900米全遮雨雪', access: '地鐵大通或薄野站步行3分', time: '2.5–3小時', costJpy: 0, desc: '200 間商店覆蓋各大連鎖藥妝比價、古著二手名牌、24 小時 MEGA 唐吉訶德補貨與創業 1916 年狸屋免稅手信。' },
+      { id: 'sh-moyuk', area: 'sapporo', cat: '全天候購物血拼', name: 'moyuk SAPPORO（大通統一退稅點＋Loft＋AOAO 水族館）', season: '2026/11新設退稅櫃檯', access: '狸小路 3 丁目／地下街直結', time: '1.5–2小時', costJpy: 0, desc: '行大型生活雜貨 Loft 及潮流店，B2F 於 2026/11 起設有 Global Blue 統一退稅櫃檯（覆蓋大通區約 50 店）；4–6F 亦設夜間開放都市水族館。' },
+      { id: 'sh-cocono', area: 'sapporo', cat: '全天候購物血拼', name: 'COCONO SUSUKINO（薄野新商場・美妝超市・夜間美食）', season: '薄野地標直結地鐵', access: '地鐵薄野站直結', time: '1.5–2小時', costJpy: 0, desc: '薄野十字路口現代商場，集結日系生活選物、地下超好逛食品超市（掃北海道本地零食清酒）及 3–4F 美食街。' },
+      { id: 'sh-factory', area: 'sapporo', cat: '全天候購物血拼', name: 'Sapporo Factory（紅磚玻璃中庭・日本戶外服飾聖地）', season: '全室內買雪裝必去', access: '地鐵巴士中心前站步行3分', time: '2–3小時', costJpy: 0, desc: '百年啤酒廠改建玻璃穹頂商場，齊集 Mont-bell、The North Face、Snow Peak、Patagonia 等戶外機能品牌與特色選物店。' },
+      { id: 'sh-outlet', area: 'sapporo', cat: '全天候購物血拼', name: '三井 OUTLET PARK 札幌北廣島（約 180 品牌全室內）', season: '30分直巴往機場', access: '札幌站直達巴 50 分／往新千歲 30 分', time: '3.5–4.5小時', costJpy: 0, desc: '北海道最大全室內 Outlet：國際輕奢、日系選物（Beams/UA）、運動波鞋與戶外品牌一次掃平貨；設有北海道農產物產館與大行李寄放，排在最後一日順路往機場最省時。' },
+      { id: 'sh-cts-shop', area: 'airport', cat: '全天候購物血拼', name: '新千歲機場國內線 2F 終極手信王國', season: '回程必留3.5–4小時', access: 'JR快速 Airport 37 分直達', time: '2–2.5小時', costJpy: 0, desc: '全北海道最齊手信集中地：限定威士忌朱古力、現烤蘋果批／芝士塔、薯條三兄弟、玉米脆果、真空湯咖喱包與清酒威士忌免稅店。' },
+
+      // ====== 玩雪與冬景 (7) ======
+      { id: 'sn-takino', area: 'jozankei', cat: '玩雪與冬景', name: '瀧野鈴蘭丘陵公園（瀧野雪世界）', season: '開至3/31・全免費', access: '地鐵真駒內站轉中央巴免預約', time: '半日(3.5h)', costJpy: 0, desc: '零門檻玩雪首選！免費入園、200米雪胎滑道配自動拖繩、免費借雪鞋行森林睇「鱒見之瀑」冰瀑。' },
+      { id: 'sn-buddha', area: 'jozankei', cat: '玩雪與冬景', name: '頭大佛（真駒內瀧野靈園・安藤忠雄建築）', season: '與瀧野同線順遊', access: '真駒內站轉巴士約25分', time: '1小時', costJpy: 300, desc: '冬季白雪覆蓋山丘只露大佛頭頂，穿過水庭隧道仰望穹頂雪景，極具建築美學震撼力。' },
+      { id: 'sn-snowpark', area: 'jozankei', cat: '玩雪與冬景', name: '札幌國際滑雪場 SNOW PARK ＋觀光纜車', season: '雪況穩至5月初', access: '前一日預約札幌／定山溪直達巴', time: '大半日', costJpy: 9200, desc: '高海拔穩陣 Plan B（防暖冬融雪）：玩雪券 ¥6,000（雪地高卡車、深雪區）＋纜車 ¥3,200 望海景；距定山溪僅 30 分鐘。' },
+      { id: 'sn-zoo', area: 'asahikawa', cat: '玩雪與冬景', name: '旭山動物園（企鵝散步尾班車）', season: '3月僅11:00一場', access: 'JR特急至旭川(1h25m)轉41/47號巴40分', time: '3.5–4小時', costJpy: 1000, desc: '3月中為冬季企鵝散步最後黃金期（視雪量隨時結束，排前段最穩）。3月門票維持 ¥1,000（4/29起加至¥1,400）。' },
+      { id: 'sn-asari', area: 'otaru', cat: '玩雪與冬景', name: 'JR 朝里站（海與雪無人車站）', season: '順路零成本', access: 'JR函館本線小樽前兩站', time: '30–40分鐘', costJpy: 0, desc: '藍海、雪堤與黃色平交道構成電影感構圖，搭普通列車順停半小時打卡即往小樽食海鮮。' },
+      { id: 'sn-usuzan', area: 'nobori', cat: '玩雪與冬景', name: '昭和新山＆有珠山纜車', season: '活火山雪景全景', access: '洞爺湖溫泉巴士約15分', time: '2小時', costJpy: 2000, desc: '登上展望台俯瞰洞爺湖、羊蹄山與冒煙昭和新山，壯麗火山雪景盡收眼底。' },
+      { id: 'sn-goryo', area: 'hakodate', cat: '玩雪與冬景', name: '五稜郭塔＆雪中星形要塞', season: '雪白五角星奇景', access: '函館市電五稜郭公園前步行10分', time: '1.5小時', costJpy: 1200, desc: '登展望台鳥瞰雪白護城河星形要塞，旁有函館人氣漢堡「幸運小丑」與鹽味拉麵。' },
+
+      // ====== 雪見溫泉 (5) ======
+      { id: 'on-jozankei', area: 'jozankei', cat: '雪見溫泉', name: '定山溪溫泉鄉（私湯旅館＋二見吊橋雪景）', season: '札幌接駁巴1小時', access: '札幌站免費接駁巴或河童Liner', time: '1晚一泊二食', costJpy: 0, desc: '札幌後花園名湯，多間旅館設房內私人露天風呂，週一平日性價比高；退房返札幌繼續食海鮮買嘢最順。' },
+      { id: 'on-nobori', area: 'nobori', cat: '雪見溫泉', name: '登別溫泉＆地獄谷雪景＋溫泉街購物', season: '離機場僅1小時', access: 'JR登別站轉巴15分／機場高速巴直達', time: '1晚一泊二食', costJpy: 0, desc: '濃厚乳白硫磺泉配白雪冒煙地獄谷，極樂通商店街好逛好買；翌日搭巴士 1 小時直抵新千歲或北廣島 Outlet 極省時。' },
+      { id: 'on-toya', area: 'nobori', cat: '雪見溫泉', name: '洞爺湖溫泉（無邊際雪山不凍湖景）', season: '慢活放空首選', access: 'JR洞爺站轉巴20分／札幌免費接駁巴', time: '1–2晚一泊二食', costJpy: 0, desc: '頂樓無邊際露天溫泉直望雪頂羊蹄山與不凍湖面，體驗極致冬日靜謐。' },
+      { id: 'on-sounkyo', area: 'asahikawa', cat: '雪見溫泉', name: '層雲峽溫泉＆大雪山黑岳纜車', season: '峽谷深雪名湯', access: '旭川站搭道北巴士或酒店接駁巴1h50m', time: '1晚一泊二食', costJpy: 3000, desc: '3月中峽谷依然深雪覆蓋，乘黑岳纜車看雪峰連綿，夜晚浸峽谷雪見溫泉。' },
+      { id: 'on-yunokawa', area: 'hakodate', cat: '雪見溫泉', name: '湯之川溫泉＆熱帶植物園猴子浸溫泉', season: '浸溫泉至5月初', access: '函館市電終點湯之川站', time: '半日或1晚', costJpy: 300, desc: '靠海溫泉區，3月中仍可看日本獼猴排排坐浸溫泉；距離函館機場僅 10 分鐘。' },
+
+      // ====== 地道鹹食與咖啡酒造 (6) ======
+      { id: 'fd-susukino', area: 'sapporo', cat: '地道鹹食與咖啡酒造', name: '薄野鹹食激戰區（成吉思汗烤羊肉・湯咖喱・元祖拉麵橫丁）', season: '零奶系鹹食天堂', access: '地鐵薄野站／大通站', time: '2小時', costJpy: 3500, desc: '炭火嫩烤小羊肉（達摩／夜空之成吉思汗）、香料濃郁北海道湯咖喱（Suage／GARAKU）與味噌拉麵橫丁。' },
+      { id: 'fd-coffee', area: 'sapporo', cat: '地道鹹食與咖啡酒造', name: '札幌深焙黑咖啡名店（森彥 MORIHICO／宮越屋珈琲）', season: '手沖黑啡首選', access: '地鐵圓山公園站／大通站', time: '1小時', costJpy: 900, desc: '行街血拼中場休息首選！法蘭絨濾布手沖深焙黑咖啡香醇不膩，極適合唔飲奶類甜品嘅旅客。' },
+      { id: 'fd-yoichi', area: 'otaru', cat: '地道鹹食與咖啡酒造', name: 'Nikka Whisky 余市蒸餾所（威士忌試飲＋限定酒購買）', season: '2027/2起導賞¥3,000', access: 'JR小樽站轉乘25分，步行3分', time: '2小時', costJpy: 3000, desc: '2027/2 起導賞改為約 90 分收費制（¥3,000，4週前預約）；不參加導賞亦可直入博物館、付費試飲吧及掃走蒸餾所限定威士忌手信。' },
+      { id: 'fd-beer', area: 'sapporo', cat: '地道鹹食與咖啡酒造', name: '札幌啤酒博物館＆啤酒園', season: '全室內紅磚酒廠', access: '札幌站北口循環巴約10分', time: '1.5小時', costJpy: 1000, desc: '參觀日本唯一啤酒博物館、試飲開拓使復刻生啤，順買限定酒杯與啤酒下酒小食。' },
+      { id: 'fd-asahikawa', area: 'asahikawa', cat: '地道鹹食與咖啡酒造', name: '旭川醬油拉麵（梅光軒／蜂屋）＋男山酒造試飲', season: '寒冬暖胃＋清酒', access: '旭川站步行圈及巴士15分', time: '2小時', costJpy: 1500, desc: '油層保溫嘅濃郁旭川醬油拉麵，加上免費參觀試飲嘅大雪山伏流水百年男山酒造。' },
+      { id: 'fd-cts-ramen', area: 'airport', cat: '地道鹹食與咖啡酒造', name: '新千歲機場 3F 北海道拉麵道場＋4F 天然溫泉', season: '登機前暖胃放鬆', access: '新千歲國內線 3–4F', time: '1.5–2小時', costJpy: 1500, desc: '一幻鮮蝦拉麵、梅光軒、白樺山莊十間名店齊聚；血拼完仲可上 4F 浸機場溫泉舒緩雙腳。' },
+
+      // ====== 夜景與燈飾 (4) ======
+      { id: 'nv-illum', area: 'sapporo', cat: '夜景與燈飾', name: '札幌白色燈樹節・北3條廣場（Akapura）', season: '亮燈至3月14日', access: '札幌站步行5分', time: '30–45分鐘', costJpy: 0, desc: '3月中旬僅餘北3條廣場與札幌站南口壓軸亮燈（16:30–22:00），食完晚飯順路散步打卡。' },
+      { id: 'nv-moiwa', area: 'sapporo', cat: '夜景與燈飾', name: '藻岩山纜車雪夜燈海', season: '3月中照常開放', access: '市電至纜車入口站＋免費接駁巴', time: '2小時', costJpy: 2100, desc: '日本新三大夜景之一，3 月下旬方歲修，3 月中旬俯瞰全城雪夜極浪漫。' },
+      { id: 'nv-otaru', area: 'otaru', cat: '夜景與燈飾', name: '小樽運河煤氣燈黃昏＋堺町通工藝老街購物', season: '黃昏藍調＋工藝掃貨', access: 'JR南小樽站步行逛至小樽站', time: '2.5小時', costJpy: 0, desc: '北一硝子手工玻璃杯、音樂盒堂及石造倉庫選物店一路逛到運河點燈，兼顧購物與浪漫夜景。' },
+      { id: 'nv-biei', area: 'asahikawa', cat: '夜景與燈飾', name: '美瑛白金青池點燈＋白鬚瀑布＋森林精靈露台（一日團）', season: '點燈至4月21日', access: '札幌或旭川出發本地觀光巴', time: '全日', costJpy: 9500, desc: '不自駕一次收齊冰封青池變幻點燈、藍色冰瀑與雪中童話木屋群，無需寒風等公車。' },
+      { id: 'nv-hakodate', area: 'hakodate', cat: '夜景與燈飾', name: '函館山百萬夜景＋金森紅磚倉庫購物', season: '港灣雙海夜景', access: '函館市電十字街站步行5–10分', time: '3小時', costJpy: 1800, desc: '先逛臨海紅磚倉庫精品及北海道手信，傍晚搭纜車上函館山欣賞世界級雙海峽夜景。' },
+
+      // ====== 選配順遊（動漫／文化）(4) ======
+      { id: 'op-norbesa', area: 'sapporo', cat: '選配順遊（動漫／文化）', optional: true, name: '【選配】Norbesa 大樓（駿河屋＋Mandarake 札幌店）', season: '約2小時輕鬆順遊', access: '地鐵薄野站步行2分（狸小路旁）', time: '1.5–2小時', costJpy: 0, desc: '逛狸小路或薄野食蟹前順路抽 1.5–2 小時尋寶即可：二手復古電玩、哥斯拉／模型與絕版收藏高度集中於同一大樓。' },
+      { id: 'op-hobby-corner', area: 'sapporo', cat: '選配順遊（動漫／文化）', optional: true, name: '【選配】札幌站 Yodobashi / 大丸 8F / PARCO 7F 模型角色樓層', season: '行百貨順路1小時', access: '札幌站＆大通地下街直結', time: '1–1.5小時', costJpy: 0, desc: '無須特登繞路：買美妝服飾時順便搭扶手電梯掃高達模型（Yodobashi）、Pokémon Center（大丸 8F）或 Chiikawa Land（PARCO 7F）。' },
+      { id: 'op-akarenga', area: 'sapporo', cat: '選配順遊（動漫／文化）', optional: true, name: '【選配】北海道廳舊本廳舍（赤れんが庁舎・八角塔）', season: '2025/7全新重開', access: 'JR札幌站步行8分', time: '1.5小時', costJpy: 300, desc: '重修後極美紅磚歷史建築，鄰近北3條燈飾與札幌站百貨；有興趣可 30 日前預約八角塔觀景台（¥1,200）。' },
+      { id: 'op-village', area: 'sapporo', cat: '選配順遊（動漫／文化）', optional: true, name: '【選配】北海道開拓之村＆北海道博物館', season: '週一休館', access: 'JR新札幌站轉巴士15分', time: '2.5小時', costJpy: 1000, desc: '對歷史建築與冬季雪中馬車橇有興趣時選配，否則把半日留給市區掃貨或海鮮市場更過癮。' },
+    ];
+
+    const ROUTES = [
+      {
+        id: 'E',
+        code: '路線 A（首推）',
+        name: '海鮮饕客＋全天候購物＋輕雪溫泉線',
+        days: 6,
+        nightsLabel: '6日5夜（4晚札幌 + 1晚溫泉）',
+        color: '#db2777',
+        soft: '#fdf2f8',
+        grad: 'linear-gradient(135deg, #db2777, #ea580c)',
+        scores: '海鮮 5/5・購物 5/5・溫泉雪景 4/5',
+        summary: '為「吃頂級海鮮＋買爆百貨 Outlet 藥妝＋輕鬆玩雪浸名湯」量身打造！每日一條海鮮主線、兩大購物日，零長途拉車最歎。',
+        passTip: '全段 IC 卡（Kitaca/Suica）＋單買車票／溫泉接駁巴最靈活',
+        transitJpy: 26000,
+        hotelJpy: { std: 4*18000 + 48000, mid: 4*28000 + 72000, lux: 4*44000 + 115000 },
+        foodJpy: 112000,
+        actJpy: 14000,
+        flights: { budget: 8158, full: 13500, miles_y: 2600, miles_j: 2900 },
+        schedule: [
+          { day: 'Day 1', area: 'sapporo', title: '抵達札幌 -> 札幌站百貨首逛＋根室花丸＋燈飾', alert: '海鮮×購物即刻開波', alertCls: 'alert-pink', desc: 'JR 快速入市區寄放行李，直攻大丸百貨 B1F／Stellar Place 摸底兼先抽根室花丸壽司券；飯後漫步北3條廣場燈樹節尾場（至3/14）。', cps: ['大丸＋Stellar Place', '根室花丸壽司', '北3條燈樹節'], stay: '札幌站 / 大通' },
+          { day: 'Day 2', area: 'otaru', title: '小樽雙海鮮（三角市場＋壽司屋通）＋堺町通＋余市（選配）', alert: '港町極品海膽日', alertCls: 'alert-hot', desc: '朝早 JR 順停朝里海雪站，到小樽三角市場食海膽牡丹蝦丼（或直去余市掃限定威士忌），午後逛堺町通玻璃工藝店，晚食小樽壽司屋通或返薄野歎爐端燒喜知次。', cps: ['小樽三角市場', '小樽壽司屋通', '堺町通運河', '余市蒸餾所(選配)'], stay: '札幌站 / 大通' },
+          { day: 'Day 3', area: 'sapporo', title: '札幌場外市場早市 -> 全天候室內購物動脈 -> 薄野活蟹全席', alert: '零踩雪血拼＋三大蟹', alertCls: 'alert-pink', desc: '早上場外市場直擊現蒸毛蟹／海鮮丼，之後沿 2km 暖氣地下街掃大通三越、PARCO、moyuk（Loft＋統一退稅點）、狸小路藥妝及 Donki（中間可選配 1.5h 順逛 Norbesa）。晚間預約薄野活蟹專門店歎三大蟹宴！', cps: ['札幌場外市場', '2km地下街＆狸小路', 'moyuk 退稅點', '薄野活蟹全席'], stay: '札幌站 / 大通' },
+          { day: 'Day 4', area: 'jozankei', title: '瀧野免費雪胎＋頭大佛 -> 定山溪（或登別）雪見溫泉', alert: '平日入住更抵', alertCls: 'alert-good', desc: '上午搭免預約巴士到瀧野玩免費雪胎與冰瀑（雪況不穩改札幌國際 Snow Park），順遊頭大佛；午後搭接駁巴入住溫泉旅館一泊二食浸雪見私湯。', cps: ['瀧野雪世界', '頭大佛', '定山溪 / 登別溫泉'], stay: '定山溪 / 登別' },
+          { day: 'Day 5', area: 'sapporo', title: '二條市場＋Sapporo Factory 戶外服飾＋TORITON 壽司＋薄野夜掃貨', alert: '購物補貨＋海鮮二刷', alertCls: 'alert-info', desc: '返札幌寄行李，逛二條市場與紅磚中庭 Sapporo Factory 掃戶外機能服飾，下午歎森彥黑咖啡配人氣 TORITON 迴轉壽司；晚上去 COCONO SUSUKINO 及 24H Donki 最後補貨。', cps: ['二條市場', 'Sapporo Factory', 'TORITON 壽司', 'COCONO＆Donki'], stay: '札幌站 / 大通' },
+          { day: 'Day 6', area: 'airport', title: '三井北廣島 Outlet（3.5h）-> 直巴 30 分赴新千歲機場海鮮手信收官', alert: '全室內無縫接機', alertCls: 'alert-warn', desc: '早上直達全室內三井 Outlet 掃日系選物與運動品牌（寄存大行李），午後搭 30 分鐘直達巴入新千歲：3F 食函太郎壽司／拉麵道場＋2F 掃佐藤水產與道產手信！', cps: ['三井北廣島 Outlet', '函館函太郎壽司', '新千歲 2F 手信王國'], stay: '回程' },
+        ]
+      },
+      {
+        id: 'A',
+        code: '路線 B',
+        name: '道央經典均衡線（企鵝＋海鮮＋購物）',
+        days: 6,
+        nightsLabel: '6日5夜（4晚札幌 + 1晚溫泉）',
+        color: '#2563eb',
+        soft: '#eff6ff',
+        grad: 'linear-gradient(135deg, #1d4ed8, #0891b2)',
+        scores: '海鮮 4.5/5・購物 4.5/5・玩雪 4.5/5',
+        summary: '經典不留遺憾：Day 2 搶睇旭山動物園 11:00 企鵝散步，其餘日子集中道央歎海鮮、逛地下街與三井 Outlet、浸定山溪私湯。',
+        passTip: '單買 JR 指定席車票＋溫泉酒店免費接駁巴',
+        transitJpy: 36000,
+        hotelJpy: { std: 4*18000 + 48000, mid: 4*28000 + 72000, lux: 4*44000 + 115000 },
+        foodJpy: 102000,
+        actJpy: 14000,
+        flights: { budget: 8158, full: 13500, miles_y: 2600, miles_j: 2900 },
+        schedule: [
+          { day: 'Day 1', area: 'sapporo', title: '抵達札幌 -> 札幌站百貨＋根室花丸壽司＋燈飾', alert: '燈飾開至3/14', alertCls: 'alert-warn', desc: 'JR 入市區，先逛大丸／Stellar Place 與抽根室花丸整理券，晚上看北3條白色燈樹節。', cps: ['札幌站百貨圈', '根室花丸壽司', '北3條燈樹節'], stay: '札幌站 / 薄野' },
+          { day: 'Day 2', area: 'asahikawa', title: '旭山動物園企鵝散步一日遊 -> 晚返薄野食活蟹宴', alert: '搶3月僅11:00場', alertCls: 'alert-hot', desc: '搭全車指定席特急「Lilac/Kamui」至旭川搶睇 11:00 企鵝散步，午餐食旭川醬油拉麵；傍晚回札幌直奔預約好嘅薄野活蟹專門店大快朵頤！', cps: ['旭山動物園', '旭川醬油拉麵', '薄野活蟹專門店'], stay: '札幌站 / 薄野' },
+          { day: 'Day 3', area: 'otaru', title: '小樽三角市場海鮮＋堺町通購物＋運河夜景', alert: '海鮮×港町老街', alertCls: 'alert-info', desc: 'JR 赴小樽三角市場歎現剖海膽丼，慢逛玻璃工藝與運河藍調夜景；晚上回札幌補逛 24H MEGA Donki 及狸小路藥妝。', cps: ['小樽三角市場', '堺町通＆運河', '狸小路＆Donki'], stay: '札幌站 / 薄野' },
+          { day: 'Day 4', area: 'jozankei', title: '瀧野免費玩雪＋頭大佛 -> 定山溪雪見溫泉', alert: '平日溫泉最抵', alertCls: 'alert-good', desc: '半日免費雪胎滑道與冰瀑漫步，午後乘接駁巴入住定山溪私湯旅館一泊二食。', cps: ['瀧野雪世界', '頭大佛', '定山溪溫泉'], stay: '定山溪溫泉' },
+          { day: 'Day 5', area: 'sapporo', title: '札幌場外市場 -> 大通地下街血拼＋三井北廣島 Outlet', alert: '全日海鮮＋購物日', alertCls: 'alert-pink', desc: '退房回札幌直奔場外市場歎早午餐，下午逛北廣島三井 Outlet 或大通 PARCO／moyuk（選配 1.5h 順逛 Norbesa），晚食爐端燒喜知次＆溢出鮭魚籽丼！', cps: ['札幌場外市場', '三井北廣島 Outlet', '薄野海鮮爐端燒'], stay: '札幌站 / 薄野' },
+          { day: 'Day 6', area: 'airport', title: '二條市場早餐 -> 新千歲機場美食手信終極掃貨', alert: '預留3.5–4小時', alertCls: 'alert-warn', desc: '最後逛機場 2–3F：函館函太郎壽司、佐藤水產海產乾貨與全道限定手信滿載而歸。', cps: ['二條市場', '新千歲 2–3F 美食購物'], stay: '回程' },
+        ]
+      },
+      {
+        id: 'B',
+        code: '路線 C',
+        name: '雙名湯深度享受＋高質海鮮購物線',
+        days: 6,
+        nightsLabel: '6日5夜（3晚札幌 + 2晚名湯）',
+        color: '#ea580c',
+        soft: '#fff7ed',
+        grad: 'linear-gradient(135deg, #ea580c, #d97706)',
+        scores: '溫泉 5/5・海鮮 4.5/5・購物 4/5',
+        summary: '放棄長途旭川，連浸兩晚唔同泉質名湯（定山溪私湯＋登別硫磺泉），配札幌國際穩陣深雪、小樽／薄野頂級海鮮與最後一日 Outlet 掃貨。',
+        passTip: '單買＋免費接駁巴＋登別 1 小時直出機場／Outlet',
+        transitJpy: 32000,
+        hotelJpy: { std: 3*18000 + 2*48000, mid: 3*28000 + 2*72000, lux: 3*44000 + 2*115000 },
+        foodJpy: 96000,
+        actJpy: 26000,
+        flights: { budget: 8158, full: 13500, miles_y: 2600, miles_j: 2900 },
+        schedule: [
+          { day: 'Day 1', area: 'sapporo', title: '抵達札幌 -> 札幌站掃貨＋燈飾＋薄野海鮮爐端燒', alert: '首夜即食好西', alertCls: 'alert-pink', desc: '入札幌逛大丸／Stellar Place，傍晚北3條燈飾，晚間預約薄野爐端燒歎烤喜知次與溢出鮭魚籽丼。', cps: ['札幌站百貨', '北3條燈樹節', '薄野海鮮爐端燒'], stay: '札幌站 / 薄野' },
+          { day: 'Day 2', area: 'otaru', title: '小樽三角市場＋余市蒸餾所（選配）＋小樽壽司屋通', alert: '港町頂級海鮮', alertCls: 'alert-hot', desc: '早市三角市場吃海膽牡丹蝦、逛堺町通工藝店，喜歡威士忌可順遊余市買限定酒，黃昏小樽運河點燈後於壽司屋通歎江戶前壽司。', cps: ['小樽三角市場', '余市蒸餾所', '小樽壽司屋通'], stay: '札幌站 / 薄野' },
+          { day: 'Day 3', area: 'sapporo', title: '札幌場外市場 -> 2km 地下街＆狸小路血拼 -> 薄野活蟹宴', alert: '全日掃貨＋三大蟹', alertCls: 'alert-pink', desc: '場外市場食完海鮮即轉戰大通三越、PARCO、moyuk（Loft＋退稅點）、狸小路藥妝及 Donki（自由選配 1.5h Norbesa），夜晚歎三大活蟹專門店！', cps: ['札幌場外市場', '2km地下街＆狸小路', '薄野活蟹專門店'], stay: '札幌站 / 薄野' },
+          { day: 'Day 4', area: 'jozankei', title: '札幌國際 Snow Park 深雪玩樂 -> 定山溪溫泉第 1 晚', alert: '雪況穩至5月初', alertCls: 'alert-good', desc: '預約直達巴到高海拔札幌國際玩雪胎、雪地高卡車兼搭纜車睇海景；午後 30 分鐘直入定山溪私湯旅館一泊二食。', cps: ['札幌國際 Snow Park', '定山溪私湯溫泉'], stay: '定山溪溫泉' },
+          { day: 'Day 5', area: 'nobori', title: '轉戰登別地獄谷雪景＆極樂通商店街 -> 硫磺名泉第 2 晚', alert: '雙泉質奢華享受', alertCls: 'alert-good', desc: '乘特急北斗（全指定席）或接駁巴往登別，漫步雪中地獄谷、逛溫泉街買手信，歎第二晚濃厚硫磺泉懷石料理。', cps: ['登別地獄谷', '登別溫泉街'], stay: '登別溫泉' },
+          { day: 'Day 6', area: 'airport', title: '登別 1 小時直達新千歲（或順停北廣島 Outlet）-> 回程', alert: '尾日最順路', alertCls: 'alert-warn', desc: '輕鬆食完旅館早餐，搭高速巴直出機場（或預留半日北廣島 Outlet 補貨），再攻新千歲 2–3F 海鮮壽司與手信！', cps: ['三井 Outlet(選配)', '新千歲 2–3F 海鮮手信'], stay: '回程' },
+        ]
+      },
+      {
+        id: 'C',
+        code: '路線 D',
+        name: '道央＋函館雙城海鮮購物全覽線',
+        days: 8,
+        nightsLabel: '8日7夜（5晚市區 + 2晚溫泉）',
+        color: '#7c3aed',
+        soft: '#f5f3ff',
+        grad: 'linear-gradient(135deg, #7c3aed, #2563eb)',
+        scores: '海鮮 5/5・購物 4.5/5・景點 5/5',
+        summary: '8 日充裕時間解鎖「札幌＋小樽＋函館」三大海鮮聖地！配 JR 北海道 5 日周遊券（¥22,000），歎齊活墨魚、村上海膽、雙名湯與兩大購物日。',
+        passTip: 'JR 北海道 5日周遊券（¥22,000/位，預購慳¥1,000）',
+        transitJpy: 58000,
+        hotelJpy: { std: 5*18000 + 2*48000, mid: 5*28000 + 2*72000, lux: 5*44000 + 2*115000 },
+        foodJpy: 135000,
+        actJpy: 24000,
+        flights: { budget: 7154, full: 13500, miles_y: 2600, miles_j: 2900 },
+        schedule: [
+          { day: 'Day 1', area: 'sapporo', title: '抵達札幌 -> 札幌站百貨首逛＋燈飾＋薄野爐端燒', alert: '燈飾開至3/14', alertCls: 'alert-warn', desc: '入札幌逛大丸與 Stellar Place，晚睇北3條燈飾兼歎薄野烤喜知次＆溢出鮭魚籽丼。', cps: ['札幌站百貨圈', '北3條燈樹節', '薄野海鮮爐端燒'], stay: '札幌站 / 薄野' },
+          { day: 'Day 2', area: 'asahikawa', title: '旭山動物園企鵝散步 -> 晚返札幌食根室花丸壽司', alert: '搶11:00企鵝', alertCls: 'alert-hot', desc: '指定席特急北上旭川睇企鵝散步＋旭川拉麵，晚返札幌站食根室花丸迴轉壽司。', cps: ['旭山動物園', '旭川拉麵', '根室花丸'], stay: '札幌站 / 薄野' },
+          { day: 'Day 3', area: 'otaru', title: '小樽三角市場＋堺町通購物＋札幌 2km 地下街血拼', alert: '海鮮×購物雙重奏', alertCls: 'alert-pink', desc: '上午小樽三角市場海膽丼與玻璃工藝店；午後返札幌沿地下街逛大通 PARCO、moyuk 退稅點與狸小路藥妝，晚食薄野三大活蟹專門店！', cps: ['小樽三角市場', '2km地下街＆狸小路', '薄野活蟹全席'], stay: '札幌站 / 薄野' },
+          { day: 'Day 4', area: 'nobori', title: '瀧野免費玩雪 -> 啟用 5日 JR Pass 南下登別溫泉', alert: '啟用 JR 5日券', alertCls: 'alert-good', desc: '上午瀧野免費雪胎與冰瀑，下午特急北斗南下登別浸硫磺泉、睇雪夜地獄谷。', cps: ['瀧野雪世界', '登別地獄谷溫泉'], stay: '登別溫泉' },
+          { day: 'Day 5', area: 'nobori', title: '登別 -> 洞爺湖雪山不凍湖景＋有珠山纜車', alert: '連住2晚名湯', alertCls: 'alert-good', desc: 'JR 轉巴士抵洞爺湖，乘有珠山纜車眺望羊蹄山，午後無邊際湖景露天溫泉徹底放空。', cps: ['有珠山纜車', '洞爺湖溫泉'], stay: '洞爺湖溫泉' },
+          { day: 'Day 6', area: 'hakodate', title: '特急抵函館 -> 五稜郭＋金森紅磚倉庫購物＋函館山夜景', alert: 'Pass 最回本段', alertCls: 'alert-info', desc: '洞爺往函館約 2 小時：五稜郭雪星要塞、金森紅磚倉庫掃精品手信、八幡坂，傍晚登函館山睇百萬夜景。', cps: ['五稜郭塔', '金森紅磚倉庫', '函館山夜景'], stay: '函館 / 湯之川' },
+          { day: 'Day 7', area: 'hakodate', title: '函館朝市活墨魚＋村上海膽 -> 特急返札幌終極補貨', alert: '備註：可改函館出省折返', alertCls: 'alert-hot', desc: '朝早釣活墨魚＋食無明礬村上海膽丼、順睇湯之川猴子浸溫泉；午後 JR 返札幌逛 COCONO 與 24H Donki（若持不同點進出機票則免折返）。', cps: ['函館朝市活墨魚', '村上海膽丼', '湯之川猴子', 'Donki 補貨'], stay: '札幌站 / 薄野' },
+          { day: 'Day 8', area: 'airport', title: '札幌場外市場或三井北廣島 Outlet -> 新千歲機場收官', alert: '30分直巴無縫登機', alertCls: 'alert-pink', desc: '早上衝三井北廣島 Outlet 買齊衫褲波鞋，再直赴機場掃佐藤水產海產與函太郎壽司登機！', cps: ['三井北廣島 Outlet', '新千歲 2–3F 海鮮手信'], stay: '回程' },
+        ]
+      },
+      {
+        id: 'D',
+        code: '路線 E',
+        name: '旭川美瑛深雪點燈＋札幌海鮮血拼線',
+        days: 8,
+        nightsLabel: '8日7夜（5晚市區 + 2晚溫泉）',
+        color: '#0891b2',
+        soft: '#ecfeff',
+        grad: 'linear-gradient(135deg, #0891b2, #059669)',
+        scores: '深雪 5/5・海鮮 4.5/5・購物 4.5/5',
+        summary: '不南下函館、零長途折返！前段連住旭川盡賞美瑛青池點燈與層雲峽深雪，後段留足 3 日在札幌小樽瘋狂食海鮮同掃貨。',
+        passTip: '札幌－富良野 4日周遊券（¥11,000）＋美瑛一日觀光團',
+        transitJpy: 48000,
+        hotelJpy: { std: 5*17500 + 2*46000, mid: 5*26500 + 2*70000, lux: 5*42000 + 2*110000 },
+        foodJpy: 128000,
+        actJpy: 32000,
+        flights: { budget: 7154, full: 13500, miles_y: 2600, miles_j: 2900 },
+        schedule: [
+          { day: 'Day 1', area: 'sapporo', title: '抵達札幌 -> 札幌站逛街＋北3條燈飾＋湯咖喱', alert: '燈飾開至3/14', alertCls: 'alert-warn', desc: '入市區先逛大丸 B1F 與地下街，看北3條燈飾，晚食地道北海道湯咖喱。', cps: ['札幌站地下街', '北3條燈樹節', '薄野湯咖喱'], stay: '札幌站 / 薄野' },
+          { day: 'Day 2', area: 'asahikawa', title: '北上旭川：企鵝散步＋男山酒造＋醬油拉麵', alert: '入住旭川免折返', alertCls: 'alert-hot', desc: '啟用 4 日券抵旭川，搶睇 11:00 企鵝散步；午後男山酒造免費試飲買清酒，晚食旭川醬油拉麵與大雪地啤酒館。', cps: ['旭山動物園', '男山酒造', '旭川拉麵'], stay: '旭川站周邊' },
+          { day: 'Day 3', area: 'asahikawa', title: '美瑛白金青池點燈＋白鬚瀑布＋森林精靈露台一日團', alert: '點燈開至4/21', alertCls: 'alert-good', desc: '不自駕跟本地巴士團輕鬆遊遍美瑛雪原、藍色冰瀑、夜間點燈青池與童話木屋群。', cps: ['美瑛白金青池點燈', '白鬚瀑布', '森林精靈露台'], stay: '旭川站周邊' },
+          { day: 'Day 4', area: 'asahikawa', title: '層雲峽溫泉＆大雪山黑岳雪峰纜車', alert: '峽谷深雪第1晚湯', alertCls: 'alert-good', desc: '乘酒店接駁巴進層雲峽，搭黑岳纜車飽覽白雪連峰，夜晚浸峽谷雪見溫泉一泊二食。', cps: ['黑岳纜車', '層雲峽溫泉'], stay: '層雲峽溫泉' },
+          { day: 'Day 5', area: 'sapporo', title: '返札幌 -> 2km 地下街＋狸小路＋Sapporo Factory 血拼 -> 活蟹宴', alert: '全日掃貨＋三大蟹', alertCls: 'alert-pink', desc: '回札幌火力全開逛街：大通三越、PARCO、moyuk 退稅點、Sapporo Factory 戶外服飾及狸小路藥妝（選配 1.5h Norbesa）；夜晚大歎薄野活蟹專門店！', cps: ['2km地下街＆狸小路', 'Sapporo Factory', '薄野活蟹專門店'], stay: '札幌站 / 薄野' },
+          { day: 'Day 6', area: 'otaru', title: '小樽三角市場＋余市威士忌（選配）＋小樽壽司屋通＆運河', alert: '港町雙海鮮日', alertCls: 'alert-hot', desc: '小樽早市歎海膽丼、逛堺町通工藝店（選配余市買限定威士忌），晚食小樽名店壽司或返札幌食 TORITON 迴轉壽司。', cps: ['小樽三角市場', '小樽壽司屋通', '堺町通＆運河'], stay: '札幌站 / 薄野' },
+          { day: 'Day 7', area: 'jozankei', title: '札幌場外市場早市 -> 瀧野雪胎 -> 定山溪私湯溫泉第 2 晚', alert: '海鮮＋雪胎＋私湯', alertCls: 'alert-good', desc: '先去場外市場二刷毛蟹海膽丼，再去瀧野玩免費雪胎與頭大佛，午後入住定山溪溫泉第 2 晚一泊二食。', cps: ['札幌場外市場', '瀧野雪世界', '定山溪私湯溫泉'], stay: '定山溪溫泉' },
+          { day: 'Day 8', area: 'airport', title: '三井北廣島 Outlet（3.5h）-> 直巴 30 分赴新千歲海鮮手信收官', alert: '終極血拼＋機場壽司', alertCls: 'alert-pink', desc: '全室內 Outlet 掃貨後 30 分鐘直達新千歲，食埋函太郎壽司＋佐藤水產海產手信返程！', cps: ['三井北廣島 Outlet', '新千歲 2–3F 海鮮手信'], stay: '回程' },
+        ]
+      }
+    ];
+
+    const CHECKLIST = [
+      { id: 'k1', cat: 'booking',  color: '#dc2626', when: '最優先（1月初前）', title: '查直航現金票／里數獎勵機位（留意夥伴改表）', desc: '若考慮以里數兌換夥伴航司（如函館入、札幌出不同點進出），留意 2027年1月5日起夥伴表調升最多 20%；直航 8 日票價有時比 6 日更抵。' },
+      { id: 'k2', cat: 'booking',  color: '#ea580c', when: '出發前 2 個月', title: '預訂溫泉旅館一泊二食（優先選平日＋含接駁巴）', desc: '定山溪、登別、洞爺湖及層雲峽多設免費或低價接駁巴，房內私湯房型極搶手，建議先鎖可免費取消方案。' },
+      { id: 'k3', cat: 'booking',  color: '#db2777', when: '出發前 1 個月', title: '預約薄野活蟹專門店、海鮮爐端燒＆小樽名店壽司', desc: '「氷雪の門 / かに本家」、「海味 はちきょう」及小樽「政壽司 / 伊勢鮨」晚市極爆滿，務必提早經官網或 TableCheck 訂位；根室花丸／TORITON 則現場抽整理券。' },
+      { id: 'k4', cat: 'shopping', color: '#7c3aed', when: '購物必讀（2026/11新制）', title: '熟習日本「先稅後退」免稅新制與大通統一退稅點', desc: '自 2026年11月1日起日本全面實施先付含稅價、出境退稅新制，結帳務必出示護照並保留收據；大通區血拼可善用 moyuk SAPPORO B2F Global Blue 統一退稅櫃檯（11:00–21:00）。' },
+      { id: 'k5', cat: 'shopping', color: '#059669', when: '出發前規劃行李', title: '規劃最後一日「三井北廣島 Outlet -> 新千歲機場」行李策略', desc: '北廣島 Outlet 設大型投幣儲物櫃，亦設 30 分鐘直達新千歲巴士；回程託運行李重量建議預留足夠空間裝藥妝、波鞋、威士忌與冷凍／乾貨海產手信。' },
+      { id: 'k6', cat: 'transit',  color: '#2563eb', when: '出發前 1 個月（重要新規）', title: '預約 JR 北海道全車指定席特急座位', desc: '2026/3/14 改點後 JR 北海道所有特急全面改為全車指定席、取消自由席，務必透過 JR-EAST Train Reservation 提早劃位。' },
+      { id: 'k7', cat: 'booking',  color: '#0891b2', when: '出發前 30 日／4 週', title: '預約選配體驗（余市蒸餾所導賞／赤れんが八角塔／美瑛團）', desc: 'Nikka 余市導賞（2027/2起 ¥3,000）4 週前開放預約；赤れんが八角塔 30 日前開放；美瑛青池點燈一日團提早訂位更穩。' },
+      { id: 'k8', cat: 'transit',  color: '#d97706', when: '出發前 3–4 日＆打包', title: '複查企鵝散步＆瀧野雪況＋準備防黑冰防水雪靴', desc: '3月中旭山企鵝僅餘 11:00 場；市區日間融雪、晚間結黑冰極滑，必須穿深齒紋防水防滑雪靴，室內與地下街暖氣極強宜採洋蔥式穿法。' },
+    ];
+
+    const BUDGET_SERIES = [
+      { key: 'flight',  label: '機票／稅項', color: '#2563eb' },
+      { key: 'transit', label: '當地交通',   color: '#0891b2' },
+      { key: 'hotel',   label: '住宿＋溫泉', color: '#7c3aed' },
+      { key: 'food',    label: '海鮮與餐飲', color: '#ea580c' },
+      { key: 'act',     label: '門票與體驗', color: '#059669' },
+      { key: 'shop',    label: '購物與手信', color: '#db2777' },
+    ];
+
+    // State (stored neutrally in localStorage)
+    const STORAGE_KEY = 'hokkaido_planner_v3';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch {}
+
+    const state = {
+      routeLen: 'all',
+      selectedRoute: 'E',
+      cpArea: 'all',
+      cpCat: 'all',
+      pinned: Array.isArray(saved.pinned) ? saved.pinned : ['sf-jogai', 'sf-crab', 'sf-sushi', 'sf-sankaku', 'sh-jr', 'sh-odori', 'sh-outlet', 'sn-takino', 'on-jozankei'],
+      chkFilter: 'all',
+      checked: saved.checked || {},
+      flight: 'budget',
+      hotel: 'std',
+      fx: 0.0485,
+      shop: 5000,
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ pinned: state.pinned, checked: state.checked }));
+      } catch {}
+    }
+
+    function fmtHKD(n) { return 'HK$' + Math.round(n).toLocaleString('en-US'); }
+    function fmtJPY(n) { return '¥' + Math.round(n).toLocaleString('en-US'); }
+
+    // 1. Routes
+    function renderRoutes() {
+      const list = ROUTES.filter(r => state.routeLen === 'all' || String(r.days) === state.routeLen);
+      if (!list.some(r => r.id === state.selectedRoute)) state.selectedRoute = list[0].id;
+
+      document.getElementById('route-selector').innerHTML = list.map(r => `
+        <button type="button" class="route-card ${r.id === state.selectedRoute ? 'selected' : ''}" data-rid="${r.id}" style="--rc:${r.color}; --rc-soft:${r.soft};">
+          <span class="route-tag">${r.code}・${r.days}日</span>
+          <h3>${r.name}</h3>
+          <div class="meta">${r.nightsLabel}</div>
+          <p>${r.summary}</p>
+          <div class="score-bar-row"><span class="score-chip">${r.scores}</span></div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.route-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedRoute = btn.dataset.rid;
+          renderRoutes();
+        });
+      });
+
+      const active = ROUTES.find(r => r.id === state.selectedRoute);
+      document.getElementById('route-detail').innerHTML = `
+        <div class="route-detail-banner" style="background:${active.grad};">
+          <div>
+            <h2>${active.code}｜${active.name}（${active.nightsLabel}）</h2>
+            <p>${active.summary}</p>
+          </div>
+          <div class="route-pills">
+            <span>${active.scores}</span>
+            <span>建議交通：${active.passTip}</span>
+          </div>
+        </div>
+        <div class="days-grid">
+          ${active.schedule.map(d => {
+            const a = AREAS[d.area];
+            return `
+              <article class="day-card ${a.cls}">
+                <div class="day-top">
+                  <span class="day-num">${d.day}・${a.label}</span>
+                  ${d.alert ? `<span class="day-alert ${d.alertCls}">${d.alert}</span>` : ''}
+                </div>
+                <h4 class="day-title">${d.title}</h4>
+                <p class="day-desc">${d.desc}</p>
+                <div class="day-cp-list">
+                  ${d.cps.map(c => `<span class="cp-mini">${c}</span>`).join('')}
+                </div>
+                <div class="day-foot">
+                  <span><strong>住宿區：</strong>${d.stay}</span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('route-matrix-body').innerHTML = ROUTES.map(r => `
+        <tr>
+          <td><strong style="color:${r.color};">${r.code}｜${r.name}</strong></td>
+          <td>${r.nightsLabel}</td>
+          <td><span style="display:inline-block; padding:2px 9px; border-radius:999px; font-weight:700; font-size:12px; background:${r.soft}; color:${r.color};">${r.scores}</span></td>
+          <td>${r.summary}</td>
+          <td>${r.passTip}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 2. Checkpoints
+    function renderCheckpointFilters() {
+      const areaWrap = document.getElementById('cp-area-filters');
+      const areaBtns = [{ id: 'all', label: '全部地區' }, ...Object.entries(AREAS).map(([id, v]) => ({ id, label: v.label }))];
+      areaWrap.innerHTML = areaBtns.map(a => `
+        <button type="button" class="pill ${state.cpArea === a.id ? 'active' : ''}" data-area="${a.id}" style="${state.cpArea === a.id && AREAS[a.id] ? `background:${AREAS[a.id].color}; border-color:${AREAS[a.id].color};` : ''}">${a.label}</button>
+      `).join('');
+      areaWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state.cpArea = b.dataset.area;
+        renderCheckpointFilters();
+        renderCheckpoints();
+      }));
+
+      const catWrap = document.getElementById('cp-cat-filters');
+      const catColors = {
+        '頂級海鮮美食': '#ea580c',
+        '全天候購物血拼': '#db2777',
+        '玩雪與冬景': '#0891b2',
+        '雪見溫泉': '#059669',
+        '地道鹹食與咖啡酒造': '#d97706',
+        '夜景與燈飾': '#7c3aed',
+        '選配順遊（動漫／文化）': '#475569',
+      };
+      const catBtns = ['all', ...CATEGORIES];
+      catWrap.innerHTML = catBtns.map(c => {
+        const bg = c === 'all' ? '#1d4ed8' : (catColors[c] || '#db2777');
+        return `
+          <button type="button" class="pill ${state.cpCat === c ? 'active' : ''}" data-cat="${c}" style="${state.cpCat === c ? `background:${bg}; border-color:${bg};` : ''}">${c === 'all' ? '全部主題' : c}</button>
+        `;
+      }).join('');
+      catWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state.cpCat = b.dataset.cat;
+        renderCheckpointFilters();
+        renderCheckpoints();
+      }));
+    }
+
+    function renderCheckpoints() {
+      const items = CHECKPOINTS.filter(cp =>
+        (state.cpArea === 'all' || cp.area === state.cpArea) &&
+        (state.cpCat === 'all' || cp.cat === state.cpCat)
+      );
+      document.getElementById('cp-result-count').textContent = `顯示 ${items.length} / ${CHECKPOINTS.length} 個 Check Points`;
+
+      document.getElementById('cp-grid').innerHTML = items.map(cp => {
+        const a = AREAS[cp.area];
+        const isPinned = state.pinned.includes(cp.id);
+        return `
+          <article class="cp-card ${a.cls} ${isPinned ? 'pinned' : ''} ${cp.optional ? 'is-optional' : ''}">
+            <div class="cp-badges">
+              <span class="badge-area">${a.label}</span>
+              <span class="badge-cat">${cp.cat}</span>
+              <span class="${cp.optional ? 'badge-opt' : 'badge-season'}">${cp.season}</span>
+            </div>
+            <h4 class="cp-name">${cp.name}</h4>
+            <p class="cp-desc">${cp.desc}</p>
+            <div class="cp-facts">
+              <div><strong>大眾交通：</strong>${cp.access}</div>
+              <div><strong>建議停留：</strong>${cp.time} ｜ <strong>單人參考費：</strong>${cp.costJpy === 0 ? '免費 / 視消費' : fmtJPY(cp.costJpy)}</div>
+            </div>
+            <button type="button" class="pin-btn ${isPinned ? 'pinned' : ''}" data-cpid="${cp.id}">
+              ${isPinned ? '已收錄於清單（點擊移除）' : '加入我的清單'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.pin-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.cpid;
+          if (state.pinned.includes(id)) {
+            state.pinned = state.pinned.filter(x => x !== id);
+          } else {
+            state.pinned.push(id);
+          }
+          persist();
+          renderCheckpoints();
+          renderShortlist();
+        });
+      });
+    }
+
+    function renderShortlist() {
+      const list = state.pinned.map(id => CHECKPOINTS.find(c => c.id === id)).filter(Boolean);
+      document.getElementById('nav-pin-count').textContent = `${list.length} 已選`;
+      document.getElementById('shortlist-badge').textContent = `${list.length} 項`;
+
+      const wrap = document.getElementById('shortlist-items');
+      if (list.length === 0) {
+        wrap.innerHTML = '<div style="font-size:12.5px; color:#64748b; padding:12px 4px;">尚未加入任何 Check Point。點選左側卡片即可建立專屬清單。</div>';
+      } else {
+        wrap.innerHTML = list.map(cp => {
+          const a = AREAS[cp.area];
+          return `
+            <div class="shortlist-row ${a.cls}">
+              <div>
+                <div style="font-weight:700; color:#0f172a;">${cp.name}</div>
+                <div style="font-size:11.5px; color:#475569;">${a.label}・${cp.cat}・${cp.time}</div>
+              </div>
+              <button type="button" data-rm="${cp.id}">移除</button>
+            </div>
+          `;
+        }).join('');
+        wrap.querySelectorAll('button[data-rm]').forEach(b => {
+          b.addEventListener('click', () => {
+            state.pinned = state.pinned.filter(x => x !== b.dataset.rm);
+            persist();
+            renderCheckpoints();
+            renderShortlist();
+          });
+        });
+      }
+
+      const estTwo = list.reduce((sum, cp) => sum + cp.costJpy * 2, 0);
+      document.getElementById('shortlist-cost').textContent = fmtJPY(estTwo) + ` (約 ${fmtHKD(estTwo * state.fx)})`;
+    }
+
+    // 3. Budget
+    function calcRouteBudget(r) {
+      const flight = r.flights[state.flight];
+      const transit = Math.round(r.transitJpy * state.fx);
+      const hotel = Math.round(r.hotelJpy[state.hotel] * state.fx);
+      const food = Math.round(r.foodJpy * state.fx);
+      const act = Math.round(r.actJpy * state.fx);
+      const shop = state.shop;
+      const total = flight + transit + hotel + food + act + shop;
+      const miles = state.flight === 'miles_y' ? 52000 : (state.flight === 'miles_j' ? 132000 : 0);
+      return { r, flight, transit, hotel, food, act, shop, total, perPerson: total / 2, perDay: (transit + hotel + food + act) / r.days, miles };
+    }
+
+    function renderBudget() {
+      const rows = ROUTES.map(calcRouteBudget);
+      const minTotal = Math.min(...rows.map(x => x.total));
+      const maxTotal = Math.max(...rows.map(x => x.total));
+
+      document.getElementById('kpi-grid').innerHTML = rows.map(x => {
+        const isBest = x.total === minTotal;
+        return `
+          <div class="kpi-card ${isBest ? 'best' : ''}" style="--kc:${x.r.color};">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="font-size:14px; color:${x.r.color};">${x.r.code}｜${x.r.name}</strong>
+              ${isBest ? '<span style="font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:#059669; color:#fff;">最低總價</span>' : ''}
+            </div>
+            <div class="kpi-total">${fmtHKD(x.total)}</div>
+            <div class="kpi-sub">每人 ${fmtHKD(x.perPerson)}${x.miles ? ` + ${(x.miles/2).toLocaleString()}里` : ''}</div>
+            <div class="kpi-sub" style="margin-top:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">${x.r.nightsLabel}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('chart-legend').innerHTML = BUDGET_SERIES
+        .filter(s => s.key !== 'shop' || state.shop > 0)
+        .map(s => `<span class="legend-item"><span class="swatch" style="background:${s.color};"></span>${s.label}</span>`)
+        .join('');
+
+      document.getElementById('stacked-bars').innerHTML = rows.map(x => `
+        <div class="bar-row">
+          <div class="bar-label">
+            <span style="color:${x.r.color};">${x.r.code}｜${x.r.name}（${x.r.days}日）</span>
+            <span>${fmtHKD(x.total)}</span>
+          </div>
+          <div class="bar-track">
+            ${BUDGET_SERIES.filter(s => x[s.key] > 0).map(s => `
+              <div class="bar-seg" title="${s.label}: ${fmtHKD(x[s.key])}" style="width:${((x[s.key]/maxTotal)*100).toFixed(2)}%; background:${s.color};"></div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const tableDefs = [
+        { name: '機票現金／獎勵稅費（2人）', fn: x => fmtHKD(x.flight) + (x.miles ? `<div style="font-size:11.5px;color:#64748b;">另扣 ${x.miles.toLocaleString()} 里</div>` : '') },
+        { name: '當地交通（JR／巴士／周遊券）', fn: x => fmtHKD(x.transit) },
+        { name: '住宿＋溫泉一泊二食', fn: x => fmtHKD(x.hotel) },
+        { name: '海鮮大餐與餐飲（含活蟹／海膽／壽司）', fn: x => fmtHKD(x.food) },
+        { name: '門票與玩雪體驗', fn: x => fmtHKD(x.act) },
+      ];
+      if (state.shop > 0) tableDefs.push({ name: '購物與手信配額（可於上方調整）', fn: x => fmtHKD(x.shop) });
+      tableDefs.push({ name: '2位成人總計', bg: '#fdf2f8', fn: x => fmtHKD(x.total) });
+      tableDefs.push({ name: '平均每人總計', fn: x => fmtHKD(x.perPerson) });
+      tableDefs.push({ name: '落地日均（2人，不含機票/購物）', fn: x => fmtHKD(x.perDay) + '/日' });
+
+      document.getElementById('budget-table-body').innerHTML = tableDefs.map(row => `
+        <tr style="${row.bg ? `background:${row.bg}; font-weight:800;` : ''}">
+          <td>${row.name}</td>
+          ${rows.map(x => `<td class="num">${row.fn(x)}</td>`).join('')}
+        </tr>
+      `).join('');
+    }
+
+    // 4. Checklist
+    function renderChecklist() {
+      const items = CHECKLIST.filter(i => state.chkFilter === 'all' || i.cat === state.chkFilter);
+      const doneCount = CHECKLIST.filter(i => state.checked[i.id]).length;
+      document.getElementById('chk-progress').textContent = `${doneCount} / ${CHECKLIST.length} 已完成`;
+
+      document.getElementById('chk-list').innerHTML = items.map(item => {
+        const isDone = !!state.checked[item.id];
+        return `
+          <label class="chk-item ${isDone ? 'done' : ''}" style="--chk-c:${item.color};">
+            <input type="checkbox" data-kid="${item.id}" ${isDone ? 'checked' : ''} />
+            <div>
+              <div>
+                <span class="chk-title">${item.title}</span>
+                <span class="chk-meta">${item.when}</span>
+              </div>
+              <p class="chk-desc">${item.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#chk-list input[type="checkbox"]').forEach(box => {
+        box.addEventListener('change', e => {
+          state.checked[e.target.dataset.kid] = e.target.checked;
+          persist();
+          renderChecklist();
+        });
+      });
+    }
+
+    // Global Listeners
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + t));
+      });
+    });
+
+    document.querySelectorAll('#route-len-filter .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.routeLen = btn.dataset.rlen;
+        document.querySelectorAll('#route-len-filter .pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderRoutes();
+      });
+    });
+
+    document.getElementById('b-flight').addEventListener('change', e => { state.flight = e.target.value; renderBudget(); });
+    document.getElementById('b-hotel').addEventListener('change', e => { state.hotel = e.target.value; renderBudget(); });
+    document.getElementById('b-fx').addEventListener('input', e => {
+      state.fx = parseFloat(e.target.value);
+      document.getElementById('b-fx-val').textContent = 'HK$' + state.fx.toFixed(4);
+      renderBudget();
+      renderShortlist();
+    });
+    document.getElementById('b-shop').addEventListener('input', e => {
+      state.shop = parseInt(e.target.value, 10);
+      document.getElementById('b-shop-val').textContent = fmtHKD(state.shop);
+      renderBudget();
+    });
+
+    document.querySelectorAll('#chk-filters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.chkFilter = btn.dataset.cf;
+        document.querySelectorAll('#chk-filters .pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderChecklist();
+      });
+    });
+    document.getElementById('chk-reset').addEventListener('click', () => {
+      state.checked = {};
+      persist();
+      renderChecklist();
+    });
+
+    document.getElementById('copy-shortlist').addEventListener('click', async () => {
+      const list = state.pinned.map(id => CHECKPOINTS.find(c => c.id === id)).filter(Boolean);
+      const status = document.getElementById('copy-status');
+      if (!list.length) { status.textContent = '清單暫時未有項目'; return; }
+      const text = '【2027年3月北海道 Check Point 精選清單】\n' +
+        list.map((cp, i) => `${i+1}. [${AREAS[cp.area].label}｜${cp.cat}] ${cp.name}（${cp.time}｜${cp.access}｜${cp.costJpy ? fmtJPY(cp.costJpy) : '免費/視消費'}）`).join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = '已複製到剪貼簿，可直接貼上分享或儲存！';
+      } catch {
+        status.textContent = '瀏覽器未允許自動複製，請手動截圖或匯出。';
+      }
+      setTimeout(() => { status.textContent = ''; }, 3000);
+    });
+
+    document.getElementById('clear-shortlist').addEventListener('click', () => {
+      state.pinned = [];
+      persist();
+      renderCheckpoints();
+      renderShortlist();
+    });
+
+    // Init
+    renderRoutes();
+    renderCheckpointFilters();
+    renderCheckpoints();
+    renderShortlist();
+    renderBudget();
+    renderChecklist();
+  </script>
+</body>
+</html>
